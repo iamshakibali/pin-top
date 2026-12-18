@@ -37,7 +37,6 @@ macOS has no public API to change another app's window level. Instead of periodi
                 → WindowManager (singleton, ObservableObject)
                   → PinOverlayWindow (borderless snapshot overlay)
                   → SelectionOverlayWindow (full-screen picker)
-                → AboutWindow
                 → AppUpdater (GitHub releases, auto-update)
 ```
 

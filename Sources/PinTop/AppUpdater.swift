@@ -56,6 +56,14 @@ class AppUpdater {
                 return
             }
 
+            // GitHub allows 60 unauthenticated API calls/hour per IP, then 403/429.
+            if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+                self.currentState = .error([403, 429].contains(http.statusCode)
+                    ? "GitHub rate limit reached — try again later."
+                    : "Update check failed (HTTP \(http.statusCode)).")
+                return
+            }
+
             guard let data,
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let tagName = json["tag_name"] as? String else {

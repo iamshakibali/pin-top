@@ -12,6 +12,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-monitor / Space awareness
 - Migrate from deprecated `CGWindowListCreateImage` to ScreenCaptureKit for forward compatibility with future macOS releases
 
+## [1.0.3] — 2026-12-18
+
+A native-looking Settings window.
+
+### Changed
+- **Settings uses the macOS grouped-form style.** Rebuilt with SwiftUI's
+  grouped `Form`, like System Settings: controls line up on the right,
+  shortcut fields are compact pills, and the About section credits the maker.
+- **Removed the separate About window.** Version, updates and the GitHub link
+  now live in Settings → About.
+
+### Fixed
+- **Settings was blank in dark mode.** Backgrounds were frozen to light-mode
+  colors while text followed dark mode, so labels rendered white on white.
+- **Clearer update-check errors.** Hitting GitHub's API rate limit now says so
+  instead of "Couldn't parse release info".
+
 ## [1.0.2] — 2026-11-20
 
 Cleaner pin edges, smoother drags, and Esc to cancel.

@@ -18,7 +18,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var windowManager: WindowManager?
     private var statusMenu: NSMenu!
     private var selectionOverlayWindows: [SelectionOverlayWindow] = []
-    private var aboutWindow: AboutWindow?
     private var settingsWindow: SettingsWindow?
     private var cancellables = Set<AnyCancellable>()
 
@@ -42,8 +41,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 // leaves the icon rendered by ControlCenter but dead to clicks
                 // (the "icon visible but frozen" bug).
                 if window.className == "NSStatusBarWindow" { continue }
-                if !(window is PinOverlayWindow) && !(window is AboutWindow)
-                    && !(window is SettingsWindow) {
+                if !(window is PinOverlayWindow) && !(window is SettingsWindow) {
                     window.close()
                 }
             }
@@ -120,10 +118,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         settingsItem.target = self
         settingsItem.keyEquivalentModifierMask = .command
         menu.addItem(settingsItem)
-
-        let aboutItem = NSMenuItem(title: "About Pin Top", action: #selector(aboutMenuItem), keyEquivalent: "")
-        aboutItem.target = self
-        menu.addItem(aboutItem)
 
         let updatesItem = NSMenuItem(title: "Check for Updates", action: #selector(checkUpdatesMenuItem), keyEquivalent: "")
         updatesItem.target = self
@@ -211,12 +205,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // orderOut (not close) keeps the NSWindow alive but hidden,
         // avoiding the auto-termination "last window closed" hook.
         DispatchQueue.main.async { [weak self] in self?.updateMenu() }
-    }
-
-    @objc func aboutMenuItem() {
-        if aboutWindow == nil { aboutWindow = AboutWindow() }
-        aboutWindow?.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
     }
 
     @objc func settingsMenuItem() {
